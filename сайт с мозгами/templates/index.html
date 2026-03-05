@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ тональности текста</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Анализ тональности</h1>
+        <p>Введите текст на русском языке, и мы определим его эмоциональную окраску.</p>
+
+        <form method="POST" action="/">
+            <textarea name="message" placeholder="Напишите что‑нибудь..." rows="4">{{ user_text }}</textarea>
+            <button type="submit">Отправить</button>
+        </form>
+
+        {% if recommendation %}
+        <div class="result">
+            <h2>Результат:</h2>
+            <p class="sentiment">{{ recommendation }}</p>
+            {% if user_text %}
+            <p class="user-text"><strong>Ваш текст:</strong> {{ user_text }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
